@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Field &amp; Form — Mockup V3 Polished</title>
+  <style>
+    :root {
+      --bg: #efefed;
+      --surface: #f7f7f4;
+      --card: #f4f4f1;
+      --card-2: #ecece7;
+      --ink: #101010;
+      --muted: #5e5e58;
+      --line: rgba(16,16,16,0.10);
+      --line-2: rgba(255,255,255,0.10);
+      --dark: #060606;
+      --dark-2: #101010;
+      --pill: #ecece8;
+      --pill-active: #111111;
+      --pill-active-text: #ffffff;
+      --radius-xl: 30px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow-sm: 0 12px 24px rgba(0,0,0,0.07);
+      --shadow: 0 18px 40px rgba(0,0,0,0.09);
+      --shadow-lg: 0 26px 60px rgba(0,0,0,0.15);
+      --max: 1400px;
+      --hero-shift-x: 0px;
+      --hero-shift-y: 0px;
+      --hero-overlay: rgba(0,0,0,0.18);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body.nav-open,
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    h1, h2, h3, h4, .display {
+      margin: 0;
+      font-family: Arial Black, Inter, system-ui, sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+    }
+
+    p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    img { display: block; max-width: 100%; }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .announce {
+      position: relative;
+      z-index: 20;
+      background: var(--dark);
+      color: #fff;
+      text-align: center;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 10px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .hero-shell {
+      position: relative;
+      min-height: 92vh;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0.56)),
+        radial-gradient(circle at 34% 42%, rgba(255,255,255,0.18), transparent 18%),
+        radial-gradient(circle at 72% 30%, rgba(100,140,180,0.25), transparent 16%),
+        radial-gradient(circle at 18% 28%, rgba(255,255,255,0.10), transparent 14%),
+        linear-gradient(120deg, #5a6d88 0%, #9aa2a3 12%, #4e403b 24%, #c48972 37%, #714f42 48%, #202225 60%, #6c6c68 75%, #2a2a2a 100%);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero-shell::before,
+    .hero-shell::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      border: 3px solid rgba(255,255,255,0.20);
+      mix-blend-mode: screen;
+      transition: transform 260ms ease;
+    }
+
+    .hero-shell::before {
+      width: 1100px;
+      height: 1100px;
+      left: -540px;
+      top: -140px;
+      border-color: rgba(255,255,255,0.18);
+      transform: translate(calc(var(--hero-shift-x) * -0.22), calc(var(--hero-shift-y) * -0.16));
+    }
+
+    .hero-shell::after {
+      width: 880px;
+      height: 880px;
+      right: -420px;
+      top: 20px;
+      border-color: rgba(255,255,255,0.12);
+      transform: translate(calc(var(--hero-shift-x) * 0.16), calc(var(--hero-shift-y) * 0.11));
+    }
+
+    .hero-rib {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(115deg,
+          rgba(255,255,255,0.00) 0px,
+          rgba(255,255,255,0.00) 110px,
+          rgba(255,255,255,0.02) 110px,
+          rgba(255,255,255,0.02) 128px),
+        linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.22));
+      opacity: 0.8;
+      transform: translate(calc(var(--hero-shift-x) * 0.08), calc(var(--hero-shift-y) * 0.06));
+      transition: transform 260ms ease;
+    }
+
+    .hero-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 70% 28%, rgba(122,182,255,0.24), transparent 18%),
+        radial-gradient(circle at 34% 54%, rgba(255,205,170,0.18), transparent 20%),
+        linear-gradient(180deg, transparent 0%, var(--hero-overlay) 100%);
+      opacity: 0.95;
+      z-index: 1;
+    }
+
+    .hero-nav {
+      position: absolute;
+      inset: 0 0 auto 0;
+      z-index: 5;
+      padding: 14px 18px;
+      color: #fff;
+    }
+
+    .hero-nav-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-left,
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.95rem;
+    }
+
+    .nav-right { justify-content: flex-end; }
+
+    .nav-link {
+      opacity: 0.92;
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .nav-link:hover { opacity: 1; transform: translateY(-1px); }
+
+    .brand {
+      justify-self: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.55);
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      backdrop-filter: blur(8px);
+      background: rgba(255,255,255,0.05);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.15);
+    }
+
+    .brand span {
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .menu-btn {
+      display: none;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      border-radius: 999px;
+      padding: 10px 16px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-side {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 150px;
+      z-index: 3;
+      background: linear-gradient(180deg, rgba(102,141,190,0.64), rgba(21,23,26,0.92));
+      border-right: 1px solid rgba(255,255,255,0.18);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 86px 18px 24px;
+      color: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-side a {
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+      opacity: 0.92;
+      transition: transform 180ms ease, opacity 180ms ease;
+    }
+
+    .hero-side a:hover {
+      transform: translateX(3px);
+      opacity: 1;
+    }
+
+    .hero-main {
+      position: relative;
+      z-index: 4;
+      min-height: 92vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 120px 32px 54px 190px;
+      color: #fff;
+    }
+
+    .hero-copy {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+    }
+
+    .hero-kicker {
+      display: flex;
+      justify-content: flex-end;
+      gap: 14px;
+      margin-bottom: 130px;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+      color: rgba(170, 215, 255, 0.9);
+      flex-wrap: wrap;
+      transform: translate(calc(var(--hero-shift-x) * 0.10), calc(var(--hero-shift-y) * 0.08));
+      transition: transform 260ms ease;
+    }
+
+    .hero-kicker strong {
+      color: rgba(170, 215, 255, 1);
+      font-weight: 700;
+    }
+
+    .hero-title {
+      font-size: clamp(3.4rem, 7vw, 7.2rem);
+      line-height: 0.88;
+      max-width: 12ch;
+      text-wrap: balance;
+      transform: translate(calc(var(--hero-shift-x) * 0.05), calc(var(--hero-shift-y) * 0.03));
+      transition: transform 260ms ease, opacity 260ms ease;
+    }
+
+    .hero-sub {
+      margin-top: 14px;
+      font-size: clamp(1.2rem, 2vw, 2rem);
+      line-height: 1.05;
+      color: rgba(255,255,255,0.95);
+      max-width: 28ch;
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+      font-family: Inter, system-ui, sans-serif;
+      font-weight: 700;
+      transition: opacity 260ms ease;
+    }
+
+    .hero-desc {
+      margin-top: 18px;
+      max-width: 54ch;
+      color: rgba(255,255,255,0.82);
+      font-size: 1rem;
+      transition: opacity 260ms ease;
+    }
+
+    .hero-cta {
+      margin-top: 26px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 999px;
+      padding: 13px 24px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: transform 180ms ease, background 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+    }
+
+    .btn-light {
+      background: #fff;
+      color: #111;
+    }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      border-color: rgba(255,255,255,0.25);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-dots {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.32);
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .hero-dot:hover { transform: scale(1.1); }
+    .hero-dot.active {
+      background: #fff;
+      width: 10px;
+      height: 10px;
+    }
+
+    .hero-meta {
+      margin-top: 18px;
+      display: inline-flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta-pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: rgba(255,255,255,0.85);
+      font-size: 0.84rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .page-section {
+      padding: 56px 0 0;
+    }
+
+    .section-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: clamp(2.4rem, 4vw, 4.4rem);
+      line-height: 0.9;
+    }
+
+    .section-subtle {
+      color: var(--muted);
+      max-width: 62ch;
+      margin-top: 8px;
+      font-size: 0.98rem;
+    }
+
+    .pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--pill);
+      border: 1px solid rgba(17,17,17,0.09);
+      color: #6a6a63;
+      font-size: 0.92rem;
+      white-space: nowrap;
+      transition: transform 180ms ease, background 180ms ease, color 180ms ease, border-color 180ms ease;
+      cursor: pointer;
+    }
+
+    .pill:hover { transform: translateY(-1px); }
+
+    .pill.active {
+      background: var(--pill-active);
+      color: var(--pill-active-text);
+    }
+
+    .grid-products {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--card), #efefeb);
+      border: 1px solid rgba(17,17,17,0.06);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, opacity 240ms ease;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+      border-color: rgba(17,17,17,0.12);
+    }
+
+    .card.hidden {
+      opacity: 0;
+      transform: scale(0.98);
+      pointer-events: none;
+      display: none;
+    }
+
+    .visual {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: linear-gradient(180deg, #f5f5f2, #ecece7);
+      overflow: hidden;
+    }
+
+    .visual::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 40%;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,0.03));
+      pointer-events: none;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      background: #111;
+      color: #fff;
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 6px 9px;
+      border-radius: 999px;
+    }
+
+    .shape-record,
+    .shape-cap,
+    .shape-hoodie,
+    .shape-shirt,
+    .shape-bag {
+      position: absolute;
+      inset: 0;
+      transition: transform 240ms ease;
+    }
+
+    .card:hover .shape-record,
+    .card:hover .shape-cap,
+    .card:hover .shape-hoodie,
+    .card:hover .shape-shirt,
+    .card:hover .shape-bag {
+      transform: translateY(-3px) scale(1.015);
+    }
+
+    .shape-record::before,
+    .shape-record::after,
+    .shape-cap::before,
+    .shape-cap::after,
+    .shape-hoodie::before,
+    .shape-hoodie::after,
+    .shape-shirt::before,
+    .shape-shirt::after,
+    .shape-bag::before,
+    .shape-bag::after {
+      content: "";
+      position: absolute;
+    }
+
+    .shape-record::before {
+      width: 44%;
+      height: 46%;
+      left: 12%;
+      top: 31%;
+      background: linear-gradient(135deg, #87622d, #cfae63 70%, #7c5729);
+      border-radius: 4px;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+    }
+
+    .shape-record::after {
+      width: 34%;
+      height: 34%;
+      right: 11%;
+      top: 34%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, #2b2b2b 0 10%, #8b8b8b 10% 14%, #191919 14% 26%, #505050 26% 28%, #1a1a1a 28% 40%, #555 40% 42%, #1a1a1a 42% 56%, #686868 56% 58%, #1a1a1a 58% 74%, #757575 74% 76%, #111 76% 100%);
+      box-shadow: 0 14px 22px rgba(0,0,0,0.14);
+    }
+
+    .shape-cap::before {
+      width: 42%;
+      height: 34%;
+      left: 27%;
+      top: 34%;
+      background: #da1016;
+      border-radius: 50% 50% 36% 36% / 58% 58% 30% 30%;
+      box-shadow: 0 14px 24px rgba(0,0,0,0.15);
+    }
+
+    .shape-cap::after {
+      width: 32%;
+      height: 14%;
+      left: 48%;
+      top: 54%;
+      background: #c20d14;
+      border-radius: 0 60% 60% 0 / 0 100% 100% 0;
+      transform: skewX(-14deg);
+    }
+
+    .shape-hoodie::before {
+      width: 54%;
+      height: 50%;
+      left: 23%;
+      top: 26%;
+      background: #141414;
+      clip-path: polygon(20% 0%, 80% 0%, 94% 22%, 84% 100%, 16% 100%, 6% 22%);
+      box-shadow: 0 14px 24px rgba(0,0,0,0.14);
+    }
+
+    .shape-hoodie::after {
+      width: 22%;
+      height: 18%;
+      left: 39%;
+      top: 22%;
+      background: #111;
+      border-radius: 50% 50% 46% 46%;
+      border: 2px solid rgba(255,255,255,0.05);
+    }
+
+    .shape-shirt::before {
+      width: 48%;
+      height: 42%;
+      left: 26%;
+      top: 31%;
+      background: #171717;
+      clip-path: polygon(18% 0%, 32% 10%, 40% 0%, 60% 0%, 68% 10%, 82% 0%, 100% 18%, 84% 34%, 84% 100%, 16% 100%, 16% 34%, 0% 18%);
+      box-shadow: 0 14px 24px rgba(0,0,0,0.14);
+    }
+
+    .shape-shirt::after {
+      width: 18%;
+      height: 4px;
+      left: 41%;
+      top: 48%;
+      background: #d53d2d;
+      border-radius: 999px;
+    }
+
+    .shape-bag::before {
+      width: 42%;
+      height: 42%;
+      left: 29%;
+      top: 34%;
+      background: #2d2d2d;
+      border-radius: 16px;
+      box-shadow: 0 14px 24px rgba(0,0,0,0.14);
+    }
+
+    .shape-bag::after {
+      width: 22%;
+      height: 16%;
+      left: 39%;
+      top: 24%;
+      border: 5px solid #2d2d2d;
+      border-bottom: 0;
+      border-radius: 999px 999px 0 0;
+    }
+
+    .card-copy {
+      padding: 12px 12px 14px;
+      font-size: 0.86rem;
+    }
+
+    .card-copy h3 {
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 0.92rem;
+      text-transform: none;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card-copy p {
+      color: var(--muted);
+      min-height: 34px;
+    }
+
+    .card-actions {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      border-radius: 999px;
+      border: 1px solid rgba(17,17,17,0.09);
+      background: #fff;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .mini-btn:hover {
+      transform: translateY(-1px);
+      background: #f6f6f3;
+    }
+
+    .price {
+      display: inline-block;
+      margin-top: 8px;
+      color: #111;
+      font-weight: 700;
+    }
+
+    .grid-news {
+      display: grid;
+      grid-template-columns: 1.65fr 1.15fr 0.8fr;
+      gap: 14px;
+    }
+
+    .news-card {
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .news-image {
+      min-height: 160px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.42), transparent 18%),
+        linear-gradient(135deg, #e3ded7, #b3cde1 40%, #8f6c5b 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .news-image.alt1 { background: linear-gradient(135deg, #d7ebe4, #9fc8df 48%, #5f6870); }
+    .news-image.alt2 { background: linear-gradient(135deg, #6b3529, #b77c5e 48%, #2e1912); }
+    .news-image.alt3 { background: linear-gradient(135deg, #ded8d1, #c7b59f 48%, #8f9399); }
+    .news-image.alt4 { background: linear-gradient(135deg, #a7c6d7, #6e8292 48%, #263849); }
+    .news-image.alt5 { background: linear-gradient(135deg, #31353c, #565e70 45%, #16181b); }
+
+    .news-image::after {
+      content: "";
+      position: absolute;
+      inset: auto 12% 12% auto;
+      width: 38%;
+      height: 46%;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.18);
+      transform: rotate(-8deg);
+      filter: blur(1px);
+    }
+
+    .news-copy {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-flex;
+      width: fit-content;
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: #111;
+      color: #fff;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .news-copy h3 {
+      font-size: 1.4rem;
+      line-height: 0.95;
+    }
+
+    .news-copy p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .grid-social {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 10px;
+      padding-bottom: 26px;
+    }
+
+    .social-tile {
+      aspect-ratio: 0.84 / 1;
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at 24% 20%, rgba(255,255,255,0.45), transparent 18%),
+        linear-gradient(135deg, #b2b8c0, #7a8b98 34%, #3c302d 100%);
+      overflow: hidden;
+      position: relative;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .social-tile:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .social-tile:nth-child(2n) { background: linear-gradient(135deg, #c4d9e1, #8da0b0 34%, #3a4148 100%); }
+    .social-tile:nth-child(3n) { background: linear-gradient(135deg, #ceb29c, #8f6d5d 38%, #2b2220 100%); }
+    .social-tile:nth-child(4n) { background: linear-gradient(135deg, #e4dccd, #b4a486 34%, #58564f 100%); }
+
+    .social-tile::after {
+      content: "";
+      position: absolute;
+      width: 54%;
+      height: 54%;
+      right: -8%;
+      bottom: -8%;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+    }
+
+    .ticker {
+      background: #070707;
+      color: #fff;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    .ticker-track {
+      display: inline-block;
+      min-width: 200%;
+      padding: 16px 0;
+      font-size: 2rem;
+      font-family: Arial Black, Inter, system-ui, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: -0.04em;
+      animation: ticker 28s linear infinite;
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    footer {
+      background: #070707;
+      color: #fff;
+      padding: 30px 0 26px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 0.8fr 0.8fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .footer-brand {
+      max-width: 360px;
+    }
+
+    .footer-brand .brand-mark {
+      margin-bottom: 16px;
+    }
+
+    .footer-brand p,
+    .footer-col a,
+    .footer-col p,
+    .footer-bottom {
+      color: rgba(255,255,255,0.72);
+    }
+
+    .footer-col h4 {
+      margin: 0 0 14px;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.52);
+      font-family: Inter, system-ui, sans-serif;
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 10px;
+    }
+
+    .footer-bottom {
+      margin-top: 34px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 16px;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .social-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.18);
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+    }
+
+    .mobile-panel,
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+    }
+
+    .mobile-panel.active,
+    .modal.active {
+      display: block;
+    }
+
+    .panel-backdrop,
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(6px);
+    }
+
+    .panel-sheet {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(88vw, 360px);
+      background: #111;
+      color: #fff;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      box-shadow: -24px 0 60px rgba(0,0,0,0.28);
+    }
+
+    .panel-sheet a {
+      padding: 14px 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .panel-sheet .btn-ghost {
+      width: 100%;
+    }
+
+    .modal-dialog {
+      position: relative;
+      width: min(calc(100% - 24px), 920px);
+      margin: 6vh auto;
+      background: #f4f4f1;
+      color: #111;
+      border-radius: 28px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.30);
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 520px;
+    }
+
+    .modal-visual {
+      position: relative;
+      background: linear-gradient(180deg, #f6f6f2, #e8e8e2);
+      padding: 26px;
+    }
+
+    .modal-visual .visual {
+      height: 100%;
+      min-height: 320px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #f5f5f2, #e3e3dc);
+      border: 1px solid rgba(17,17,17,0.06);
+    }
+
+    .modal-copy {
+      padding: 30px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: linear-gradient(180deg, #f7f7f4, #f1f1ed);
+    }
+
+    .modal-copy h3 {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      line-height: 0.9;
+    }
+
+    .modal-copy p { color: var(--muted); }
+
+    .modal-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .modal-meta span {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid rgba(17,17,17,0.08);
+      font-size: 0.82rem;
+      color: #555;
+    }
+
+    .modal-price {
+      font-family: Arial Black, Inter, system-ui, sans-serif;
+      font-size: 2rem;
+      letter-spacing: -0.04em;
+      margin-top: 6px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 2;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(17,17,17,0.1);
+      background: rgba(255,255,255,0.9);
+      cursor: pointer;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 500ms ease, transform 500ms ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1180px) {
+      .grid-products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-social { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .hero-main { padding-left: 170px; }
+    }
+
+    @media (max-width: 920px) {
+      .hero-side {
+        width: 100%;
+        height: auto;
+        top: auto;
+        bottom: 0;
+        padding: 14px 18px;
+        flex-direction: row;
+        gap: 16px;
+        align-items: center;
+        overflow-x: auto;
+        background: linear-gradient(90deg, rgba(63,87,114,0.85), rgba(10,10,10,0.9));
+      }
+
+      .hero-side a { margin: 0; white-space: nowrap; }
+      .hero-main { padding: 120px 24px 86px; }
+      .hero-kicker { justify-content: flex-start; margin-bottom: 48px; }
+      .grid-products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-news { grid-template-columns: 1fr; }
+      .hero-nav-inner { grid-template-columns: 1fr auto auto; }
+      .brand { justify-self: start; align-items: flex-start; }
+      .nav-left { display: none; }
+      .menu-btn { display: inline-flex; }
+      .modal-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .container { width: min(calc(100% - 20px), var(--max)); }
+      .announce { font-size: 0.72rem; }
+      .hero-main { min-height: auto; padding: 106px 18px 82px; }
+      .hero-title { font-size: 2.9rem; max-width: 10ch; }
+      .hero-sub { font-size: 1rem; }
+      .hero-desc { font-size: 0.94rem; }
+      .hero-cta { flex-direction: column; align-items: stretch; }
+      .btn { width: 100%; }
+      .grid-products, .grid-social, .footer-grid { grid-template-columns: 1fr; }
+      .nav-right { gap: 12px; font-size: 0.9rem; }
+      .section-title { font-size: 2.4rem; }
+      .ticker-track { font-size: 1.45rem; }
+      .modal-dialog { margin: 14px auto; width: min(calc(100% - 16px), 920px); }
+      .modal-copy, .modal-visual { padding: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announce">New drop: Quiet Objects for Daily Ritual — Free repair support on select pieces</div>
+
+  <section class="hero-shell" id="heroShell">
+    <div class="hero-rib"></div>
+    <div class="hero-glow"></div>
+
+    <div class="hero-nav">
+      <div class="hero-nav-inner">
+        <div class="nav-left">
+          <a class="nav-link" href="#shop">Shop</a>
+          <a class="nav-link" href="#stories">Stories</a>
+          <a class="nav-link" href="#journal">Journal</a>
+          <a class="nav-link" href="#contact">Contact</a>
+        </div>
+
+        <a href="#" class="brand" aria-label="Field &amp; Form home">
+          <div class="brand-mark">FF</div>
+          <span>Field &amp; Form</span>
+        </a>
+
+        <div class="nav-right">
+          <a class="nav-link" href="#">Search</a>
+          <a class="nav-link" href="#">Bag 0</a>
+          <button class="menu-btn" id="menuOpen" aria-label="Open menu">Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="hero-side">
+      <a href="#">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#journal">Journal</a>
+      <a href="#contact">Support</a>
+    </aside>
+
+    <div class="hero-main">
+      <div class="hero-copy">
+        <div class="hero-kicker" id="heroKicker">
+          <strong>Curated essentials</strong>
+          <span>Fewer listings</span>
+          <span>More context</span>
+          <span>Slower commerce</span>
+        </div>
+
+        <h1 class="hero-title" id="heroTitle">Objects Worth Keeping in a World Built to Scroll Past Them</h1>
+        <div class="hero-sub" id="heroSub">A calmer marketplace for goods chosen with taste, transparency, and staying power.</div>
+        <p class="hero-desc" id="heroDesc">
+          This concept keeps the dramatic full-bleed, fashion-editorial energy of the inspiration, but redirects it toward an anti-Amazon shopping philosophy: smaller assortments, stronger point of view, and a homepage that feels like a cultural storefront instead of a warehouse index.
+        </p>
+
+        <div class="hero-meta" id="heroMeta">
+          <span class="hero-meta-pill">No sponsored listings</span>
+          <span class="hero-meta-pill">Small assortments</span>
+          <span class="hero-meta-pill">Care-first support</span>
+        </div>
+
+        <div class="hero-cta">
+          <a class="btn btn-light" href="#shop">Explore the drop</a>
+          <a class="btn btn-ghost" href="#journal">Why we stock less</a>
+        </div>
+
+        <div class="hero-dots" aria-label="Hero slides">
+          <button class="hero-dot active" data-slide="0" aria-label="Show slide 1"></button>
+          <button class="hero-dot" data-slide="1" aria-label="Show slide 2"></button>
+          <button class="hero-dot" data-slide="2" aria-label="Show slide 3"></button>
+          <button class="hero-dot" data-slide="3" aria-label="Show slide 4"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="page-section reveal" id="shop">
+      <div class="container">
+        <div class="section-row">
+          <div>
+            <h2 class="section-title">Shop</h2>
+            <p class="section-subtle">A dramatic visual treatment, but a deliberately restrained assortment. Filter the grid to see how the homepage can stay expressive without becoming noisy.</p>
+          </div>
+          <div class="pills" id="productFilters">
+            <button class="pill active" data-filter="all">Featured</button>
+            <button class="pill" data-filter="vinyl">Vinyl</button>
+            <button class="pill" data-filter="wear">Wear</button>
+            <button class="pill" data-filter="carry">Carry</button>
+            <button class="pill" data-filter="small-batch">Small batch</button>
+          </div>
+        </div>
+
+        <div class="grid-products" id="productGrid">
+          <article class="card product-card" data-category="vinyl small-batch" data-name="Quiet Morning Sessions — Sand Pressing" data-price="$48.00" data-badge="Vinyl" data-shape="record" data-desc="Limited vinyl release with textured jacket, lyric insert, and a presentation style meant to feel collectible rather than disposable.">
+            <div class="visual">
+              <span class="badge">Vinyl</span>
+              <div class="shape-record"></div>
+            </div>
+            <div class="card-copy">
+              <h3>Quiet Morning Sessions — Sand Pressing</h3>
+              <p>Limited vinyl release with textured jacket and lyric insert.</p>
+              <span class="price">$48.00</span>
+              <div class="card-actions">
+                <button class="mini-btn quick-view">Quick view</button>
+                <button class="mini-btn">Add to bag</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card product-card" data-category="vinyl small-batch" data-name="Quiet Morning Sessions — Mist Pressing" data-price="$48.00" data-badge="Vinyl" data-shape="record" data-desc="A second colorway with the same deliberate packaging story, designed as a companion pressing for collectors who value material nuance.">
+            <div class="visual">
+              <span class="badge">Vinyl</span>
+              <div class="shape-record"></div>
+            </div>
+            <div class="card-copy">
+              <h3>Quiet Morning Sessions — Mist Pressing</h3>
+              <p>A second colorway with the same deliberate packaging story.</p>
+              <span class="price">$48.00</span>
+              <div class="card-actions">
+                <button class="mini-btn quick-view">Quick view</button>
+                <button class="mini-btn">Add to bag</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card product-card" data-category="wear small-batch" data-name="Field Mark Red Studio Cap" data-price="$42.00" data-badge="Cap" data-shape="cap" data-desc="Structured six-panel cap with restrained embroidery and enough personality to feel branded without becoming loud.">
+            <div class="visual">
+              <span class="badge">Cap</span>
+              <div class="shape-cap"></div>
+            </div>
+            <div class="card-copy">
+              <h3>Field Mark Red Studio Cap</h3>
+              <p>Structured six-panel cap with low-key embroidered symbol.</p>
+              <span class="price">$42.00</span>
+              <div class="card-actions">
+                <button class="mini-btn quick-view">Quick view</button>
+                <button class="mini-btn">Add to bag</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card product-card" data-category="wear" data-name="Midnight Work Hoodie" data-price="$98.00" data-badge="Outerwear" data-shape="hoodie" data-desc="Heavyweight zip hoodie with a premium hand, built for repeat wear and positioned as a keeper piece rather than short-cycle merch.">
+            <div class="visual">
+              <span class="badge">Outerwear</span>
+              <div class="shape-hoodie"></div>
+            </div>
+            <div class="card-copy">
+              <h3>Midnight Work Hoodie</h3>
+              <p>Heavyweight zip hoodie built for repeat wear, not novelty.</p>
+              <span class="price">$98.00</span>
+              <div class="card-actions">
+                <button class="mini-btn quick-view">Quick view</button>
+                <button class="mini-btn">Add to bag</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card product-card" data-category="carry" data-name="Everyday Studio Tote" data-price="$86.00" data-badge="Carry" data-shape="bag" data-desc="Structured tote designed for notebook, bottle, cable pouch, and layers — the kind of practical carry object a curated shop would choose once and keep in rotation.">
+            <div class="visual">
+              <span class="badge">Carry</span>
+              <div class="shape-bag"></div>
+            </div>
+            <div class="card-copy">
+              <h3>Everyday Studio Tote</h3>
+              <p>Structured tote for notebook, bottle, cable pouch, and layers.</p>
+              <span class="price">$86.00</span>
+              <div class="card-actions">
+                <button class="mini-btn quick-view">Quick view</button>
+                <button class="mini-btn">Add to bag</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section reveal" id="journal">
+      <div class="container">
+        <div class="section-row">
+          <div>
+            <h2 class="section-title">Journal</h2>
+            <p class="section-subtle">Editorial sections keep the page from feeling like an inventory dump. They also give the brand a point of view.</p>
+          </div>
+          <div class="pills">
+            <span class="pill active">Latest</span>
+            <span class="pill">Maker notes</span>
+            <span class="pill">Materials</span>
+            <span class="pill">All stories</span>
+          </div>
+        </div>
+
+        <div class="grid-news">
+          <article class="card news-card">
+            <div class="news-image"></div>
+            <div class="news-copy">
+              <span class="tag">New piece</span>
+              <h3>Why an anti-Amazon store should feel like culture, not clutter</h3>
+              <p>The homepage borrows the immersive, campaign-like energy of premium music and fashion sites, then applies it to a curated marketplace where tone, trust, and restraint matter as much as conversion.</p>
+            </div>
+          </article>
+
+          <article class="card news-card">
+            <div class="news-image alt2"></div>
+            <div class="news-copy">
+              <span class="tag">Interview</span>
+              <h3>Meet the workshop behind the Field Mark capsule</h3>
+              <p>A short profile on process, materials, and why the best assortment decisions usually begin with saying no.</p>
+            </div>
+          </article>
+
+          <article class="card news-card">
+            <div class="news-image alt3"></div>
+            <div class="news-copy">
+              <span class="tag">Guide</span>
+              <h3>Fewer options, better decisions</h3>
+              <p>A quick editorial note on selection, confidence, and fatigue.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section reveal" id="stories">
+      <div class="container">
+        <div class="section-row">
+          <div>
+            <h2 class="section-title">Stories</h2>
+            <p class="section-subtle">This section keeps the homepage feeling alive and culturally legible rather than purely transactional.</p>
+          </div>
+          <a class="btn btn-light" style="padding:11px 18px;" href="#">View all</a>
+        </div>
+
+        <div class="grid-news">
+          <article class="card news-card">
+            <div class="news-image alt4"></div>
+            <div class="news-copy">
+              <span class="tag">Feature</span>
+              <h3>From warehouse logic to gallery logic</h3>
+              <p>How layout, whitespace, and a slower rhythm can make an online store feel more confident and less needy.</p>
+            </div>
+          </article>
+
+          <article class="card news-card">
+            <div class="news-image alt1"></div>
+            <div class="news-copy">
+              <span class="tag">Studio visit</span>
+              <h3>The discipline of carrying fewer SKUs</h3>
+              <p>Curating a small assortment is harder than listing everything. That is the point.</p>
+            </div>
+          </article>
+
+          <article class="card news-card">
+            <div class="news-image alt5"></div>
+            <div class="news-copy">
+              <span class="tag">Notes</span>
+              <h3>Designing away the anxiety of shopping</h3>
+              <p>No timers. No sponsored clutter. No panic architecture.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section reveal">
+      <div class="container">
+        <div class="section-row">
+          <div>
+            <h2 class="section-title">Socials</h2>
+            <p class="section-subtle">A lightweight visual strip that reinforces brand world without cluttering the core commerce flow.</p>
+          </div>
+          <a class="btn btn-light" style="padding:11px 18px;" href="#">Follow us</a>
+        </div>
+
+        <div class="grid-social">
+          <div class="social-tile"></div>
+          <div class="social-tile"></div>
+          <div class="social-tile"></div>
+          <div class="social-tile"></div>
+          <div class="social-tile"></div>
+          <div class="social-tile"></div>
+          <div class="social-tile"></div>
+          <div class="social-tile"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="ticker">
+    <div class="ticker-track">Curated, not crowded • Transparent, not manipulative • Built to last • No sponsored listings • Curated, not crowded • Transparent, not manipulative • Built to last • No sponsored listings • </div>
+  </div>
+
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-mark">FF</div>
+          <p>
+            Field &amp; Form is a concept for the opposite of Amazon: a marketplace with strong taste, smaller selection, editorial depth, and a homepage that behaves more like a premium release site than a chaotic index of everything.
+          </p>
+          <div class="social-row">
+            <div class="social-dot">ig</div>
+            <div class="social-dot">x</div>
+            <div class="social-dot">yt</div>
+            <div class="social-dot">in</div>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <div class="footer-links">
+            <a href="#">About</a>
+            <a href="#">Contact us</a>
+            <a href="#">Makers</a>
+            <a href="#">Journal</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <div class="footer-links">
+            <a href="#">All products</a>
+            <a href="#">Objects</a>
+            <a href="#">Wear</a>
+            <a href="#">Carry</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Support</h4>
+          <div class="footer-links">
+            <a href="#">Shipping</a>
+            <a href="#">Returns</a>
+            <a href="#">Repair support</a>
+            <a href="#">Privacy</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Field &amp; Form — Mockup V3 Polished</span>
+        <span>Inspired by bold campaign-style commerce layouts, adapted for a calm anti-Amazon brand</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-panel" id="mobilePanel" aria-hidden="true">
+    <div class="panel-backdrop" data-close-panel></div>
+    <div class="panel-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+        <strong style="letter-spacing:0.08em; text-transform:uppercase;">Menu</strong>
+        <button class="btn btn-ghost" id="menuClose" style="padding:10px 14px; width:auto;">Close</button>
+      </div>
+      <a href="#shop">Shop</a>
+      <a href="#journal">Journal</a>
+      <a href="#stories">Stories</a>
+      <a href="#contact">Support</a>
+      <a href="#">Search</a>
+      <button class="btn btn-ghost">View the current drop</button>
+    </div>
+  </div>
+
+  <div class="modal" id="productModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close quick view">✕</button>
+      <div class="modal-grid">
+        <div class="modal-visual">
+          <div class="visual" id="modalVisual">
+            <span class="badge" id="modalBadge">Vinyl</span>
+            <div class="shape-record" id="modalShape"></div>
+          </div>
+        </div>
+        <div class="modal-copy">
+          <div class="tag">Quick view</div>
+          <h3 id="modalTitle">Quiet Morning Sessions — Sand Pressing</h3>
+          <p id="modalDesc">Limited vinyl release with textured jacket, lyric insert, and a presentation style meant to feel collectible rather than disposable.</p>
+          <div class="modal-price" id="modalPrice">$48.00</div>
+          <div class="modal-meta">
+            <span>Curated selection</span>
+            <span>No sponsored placement</span>
+            <span>Care-first support</span>
+          </div>
+          <p>
+            This quick-view treatment is there to make the mockup feel more productized and interactive without turning the page into an overengineered marketplace.
+          </p>
+          <div class="hero-cta" style="margin-top:auto;">
+            <button class="btn btn-light">Add to bag</button>
+            <button class="btn" style="background:#111; color:#fff;">View product</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const heroSlides = [
+      {
+        kicker: ['Curated essentials', 'Fewer listings', 'More context', 'Slower commerce'],
+        title: 'Objects Worth Keeping in a World Built to Scroll Past Them',
+        sub: 'A calmer marketplace for goods chosen with taste, transparency, and staying power.',
+        desc: 'This concept keeps the dramatic full-bleed, fashion-editorial energy of the inspiration, but redirects it toward an anti-Amazon shopping philosophy: smaller assortments, stronger point of view, and a homepage that feels like a cultural storefront instead of a warehouse index.',
+        meta: ['No sponsored listings', 'Small assortments', 'Care-first support'],
+        overlay: 'rgba(0,0,0,0.18)'
+      },
+      {
+        kicker: ['Small batch', 'No urgency theater', 'Real editorial voice', 'Material focus'],
+        title: 'Less Inventory Noise. More Brand Gravity.',
+        sub: 'A homepage that behaves like a release platform instead of a warehouse directory.',
+        desc: 'The design is bold on purpose, but the assortment remains narrow. The tension between high-energy presentation and disciplined curation is what gives the concept its edge.',
+        meta: ['Release-style layout', 'High-contrast hero', 'Intentional rhythm'],
+        overlay: 'rgba(0,0,0,0.22)'
+      },
+      {
+        kicker: ['Transparent pricing', 'Fewer duplicates', 'Long-view reviews', 'Repair support'],
+        title: 'Designed to Feel Selective Before You Even Start Browsing',
+        sub: 'This is the opposite of endless choice fatigue.',
+        desc: 'The page leads with atmosphere and point of view, then gives the shopper just enough friction-reducing information to feel settled rather than overrun.',
+        meta: ['Confidence over clutter', 'Selection over scale', 'Trust over urgency'],
+        overlay: 'rgba(0,0,0,0.26)'
+      },
+      {
+        kicker: ['Campaign energy', 'Calm buying', 'Culture-first', 'Product second'],
+        title: 'Premium Launch Energy for a More Human Kind of Commerce',
+        sub: 'Bold enough to feel current. Restrained enough to feel believable.',
+        desc: 'This direction takes cues from fashion and music storefronts, then applies them to a values-driven retail experience that rejects the anxious mechanics of mass marketplace design.',
+        meta: ['Editorial storefront', 'No panic architecture', 'Cleaner decision making'],
+        overlay: 'rgba(0,0,0,0.21)'
+      }
+    ];
+
+    const heroTitle = document.getElementById('heroTitle');
+    const heroSub = document.getElementById('heroSub');
+    const heroDesc = document.getElementById('heroDesc');
+    const heroKicker = document.getElementById('heroKicker');
+    const heroMeta = document.getElementById('heroMeta');
+    const heroDots = Array.from(document.querySelectorAll('.hero-dot'));
+    const root = document.documentElement;
+    let heroIndex = 0;
+    let heroInterval;
+
+    function renderHero(index) {
+      const slide = heroSlides[index];
+      heroTitle.style.opacity = '0.35';
+      heroSub.style.opacity = '0.35';
+      heroDesc.style.opacity = '0.35';
+      setTimeout(() => {
+        heroTitle.textContent = slide.title;
+        heroSub.textContent = slide.sub;
+        heroDesc.textContent = slide.desc;
+        heroKicker.innerHTML = slide.kicker.map((item, i) => i === 0 ? `<strong>${item}</strong>` : `<span>${item}</span>`).join('');
+        heroMeta.innerHTML = slide.meta.map(item => `<span class="hero-meta-pill">${item}</span>`).join('');
+        root.style.setProperty('--hero-overlay', slide.overlay);
+        heroTitle.style.opacity = '1';
+        heroSub.style.opacity = '1';
+        heroDesc.style.opacity = '1';
+      }, 140);
+
+      heroDots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+      heroIndex = index;
+    }
+
+    function startHeroRotation() {
+      stopHeroRotation();
+      heroInterval = setInterval(() => {
+        renderHero((heroIndex + 1) % heroSlides.length);
+      }, 5200);
+    }
+
+    function stopHeroRotation() {
+      if (heroInterval) clearInterval(heroInterval);
+    }
+
+    heroDots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        renderHero(Number(dot.dataset.slide));
+        startHeroRotation();
+      });
+    });
+
+    renderHero(0);
+    startHeroRotation();
+
+    const heroShell = document.getElementById('heroShell');
+    if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      heroShell.addEventListener('pointermove', (e) => {
+        const rect = heroShell.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        root.style.setProperty('--hero-shift-x', `${x * 24}px`);
+        root.style.setProperty('--hero-shift-y', `${y * 18}px`);
+      });
+
+      heroShell.addEventListener('pointerleave', () => {
+        root.style.setProperty('--hero-shift-x', '0px');
+        root.style.setProperty('--hero-shift-y', '0px');
+      });
+    }
+
+    const filterWrap = document.getElementById('productFilters');
+    const productCards = Array.from(document.querySelectorAll('.product-card'));
+    filterWrap?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-filter]');
+      if (!btn) return;
+      const filter = btn.dataset.filter;
+      filterWrap.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      productCards.forEach(card => {
+        const categories = (card.dataset.category || '').split(' ');
+        const show = filter === 'all' || categories.includes(filter);
+        card.classList.toggle('hidden', !show);
+      });
+    });
+
+    const modal = document.getElementById('productModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalPrice = document.getElementById('modalPrice');
+    const modalBadge = document.getElementById('modalBadge');
+    const modalShape = document.getElementById('modalShape');
+    const modalClose = document.getElementById('modalClose');
+    let lastFocusedButton = null;
+
+    function openModalFromCard(card) {
+      lastFocusedButton = document.activeElement;
+      modalTitle.textContent = card.dataset.name || '';
+      modalDesc.textContent = card.dataset.desc || '';
+      modalPrice.textContent = card.dataset.price || '';
+      modalBadge.textContent = card.dataset.badge || '';
+      modalShape.className = '';
+      const shape = card.dataset.shape || 'record';
+      modalShape.classList.add(`shape-${shape}`);
+      modal.classList.add('active');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      modalClose.focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+      if (lastFocusedButton) lastFocusedButton.focus();
+    }
+
+    document.querySelectorAll('.quick-view').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.product-card');
+        if (card) openModalFromCard(card);
+      });
+    });
+
+    modalClose?.addEventListener('click', closeModal);
+    document.querySelectorAll('[data-close-modal]').forEach(el => el.addEventListener('click', closeModal));
+
+    const mobilePanel = document.getElementById('mobilePanel');
+    const menuOpen = document.getElementById('menuOpen');
+    const menuClose = document.getElementById('menuClose');
+
+    function openPanel() {
+      mobilePanel.classList.add('active');
+      mobilePanel.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('nav-open');
+      stopHeroRotation();
+    }
+
+    function closePanel() {
+      mobilePanel.classList.remove('active');
+      mobilePanel.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('nav-open');
+      startHeroRotation();
+    }
+
+    menuOpen?.addEventListener('click', openPanel);
+    menuClose?.addEventListener('click', closePanel);
+    document.querySelectorAll('[data-close-panel]').forEach(el => el.addEventListener('click', closePanel));
+    mobilePanel?.querySelectorAll('a').forEach(link => link.addEventListener('click', closePanel));
+
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach(el => observer.observe(el));
+    } else {
+      reveals.forEach(el => el.classList.add('visible'));
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (modal.classList.contains('active')) closeModal();
+        if (mobilePanel.classList.contains('active')) closePanel();
+      }
+    });
+  </script>
+</body>
+</html>
